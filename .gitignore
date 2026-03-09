@@ -1,0 +1,23 @@
+# Backend
+backend/node_modules/
+backend/tasks.db
+backend/*.db-shm
+backend/*.db-wal
+
+# Flutter
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.pub-cache/
+frontend/.pub/
+frontend/build/
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/android/key.properties
+frontend/ios/Flutter/flutter_export_environment.sh
+frontend/ios/.symlinks/
+frontend/ios/Pods/
+
+# General
+.DS_Store
+*.log
