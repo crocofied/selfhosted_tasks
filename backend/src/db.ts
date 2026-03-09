@@ -1,6 +1,7 @@
 import { Database } from "bun:sqlite";
 
-const db = new Database("tasks.db", { create: true });
+const dbPath = process.env.DB_PATH ?? "tasks.db";
+const db = new Database(dbPath, { create: true });
 
 db.exec(`PRAGMA journal_mode=WAL;`);
 

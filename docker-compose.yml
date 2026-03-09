@@ -1,0 +1,37 @@
+services:
+  # ─── Backend: Bun.js REST API ─────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tasks-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    environment:
+      PORT: "3000"
+      CORS_ORIGIN: "${CORS_ORIGIN:-*}"
+      DB_PATH: "/data/tasks.db"
+    volumes:
+      - db_data:/data
+
+  # ─── Frontend: Flutter web served by Nginx ────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # The API URL is baked into the Flutter web bundle at build time.
+        # Set this to the public URL where the backend is reachable from the browser.
+        API_URL: "${API_URL:-http://localhost:3000}"
+    container_name: tasks-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - backend
+
+# ─── Volumes ──────────────────────────────────────────────────────────────────
+volumes:
+  db_data:
+    driver: local
